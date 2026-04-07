@@ -1,37 +1,14 @@
-# 🛍️ Flipkart Product Review Sentiment Analysis
+# Product Review Sentiment Analysis
 
 Fine-tunes **BERT** (`bert-base-uncased`) on Flipkart product reviews to classify customer sentiment as **positive**, **neutral**, or **negative** — achieving ~94% weighted accuracy.
 
----
 
-## 🗂️ Project Structure
-
-```
-flipkart-sentiment-analysis/
-├── Flipkart_Sentiment_Analysis.ipynb   # Main training & evaluation notebook
-├── predict.py                          # CLI inference script
-├── requirements.txt                    # Python dependencies
-├── .gitignore
-├── data/
-│   └── Flipkart_reviews_dupe.csv       # Dataset (download separately — see below)
-└── models/
-    └── bert_sentiment_model/           # Saved fine-tuned model (generated after training)
-        ├── config.json
-        ├── model.safetensors
-        ├── tokenizer_config.json
-        ├── tokenizer.json
-        ├── vocab.txt
-        └── label_classes.json
-```
-
----
-
-## 📊 Dataset
+## Dataset
 
 **Flipkart Product Customer Reviews Dataset** — 10,000 labelled product reviews.
 
 Download from Kaggle and place it at `data/Flipkart_reviews_dupe.csv`:  
-🔗 https://www.kaggle.com/datasets/niraliivaghani/flipkart-product-customer-reviews-dataset
+https://www.kaggle.com/datasets/niraliivaghani/flipkart-product-customer-reviews-dataset
 
 | Sentiment | Approx. Count |
 |-----------|--------------|
@@ -41,7 +18,7 @@ Download from Kaggle and place it at `data/Flipkart_reviews_dupe.csv`:
 
 ---
 
-## 🤖 Model
+## Model
 
 | Property | Value |
 |----------|-------|
@@ -56,38 +33,38 @@ Download from Kaggle and place it at `data/Flipkart_reviews_dupe.csv`:
 
 ---
 
-## ⚙️ Setup
+## Setup
 
-### 1 — Clone the repo
+### 1. Clone the repo
 ```bash
 git clone https://github.com/<your-username>/flipkart-sentiment-analysis.git
 cd flipkart-sentiment-analysis
 ```
 
-### 2 — Install dependencies
+### 2. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3 — Download the dataset
+### 3. Download the dataset
 Place `Flipkart_reviews_dupe.csv` inside the `data/` folder (see Dataset section above).
 
-### 4 — Run the notebook
+### 4. Run the notebook
 Open `Flipkart_Sentiment_Analysis.ipynb` in Jupyter or Google Colab (GPU recommended) and run all cells.  
 The fine-tuned model is saved to `models/bert_sentiment_model/`.
 
 ---
 
-## 🚀 Quick Predict (CLI)
+## Quick Predict (CLI)
 
 After training, classify a review from the command line:
 
 ```bash
 python predict.py "Amazing product! Great quality and fast delivery."
-# → ✅ positive
+# → 😁 positive
 
 python predict.py "Worst product ever. Completely useless."
-# → ❌ negative
+# → ☹️ negative
 
 python predict.py "It is okay, nothing special."
 # → 😐 neutral
@@ -95,7 +72,7 @@ python predict.py "It is okay, nothing special."
 
 ---
 
-## 🔍 Methodology
+## Methodology
 
 1. **Load** the Flipkart reviews CSV.
 2. **Preprocess** — combine `Review` + `Summary` into a single text field; encode labels.
@@ -107,7 +84,7 @@ python predict.py "It is okay, nothing special."
 
 ---
 
-## 📈 Results
+## Results
 
 ```
               precision    recall  f1-score   support
@@ -125,7 +102,7 @@ weighted avg       0.94      0.94      0.94      2000
 
 ---
 
-## 📦 Requirements
+## Requirements
 
 See `requirements.txt`. Key packages:
 
@@ -138,6 +115,6 @@ See `requirements.txt`. Key packages:
 
 ---
 
-## 📄 License
+## License
 
 MIT
